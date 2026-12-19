@@ -11,6 +11,7 @@ cd fitness_tracker
 flutter create --org com.example --project-name fitness_tracker --platforms=android .
 python3 tool/patch_android.py      # Health Connect settings for the watch import
 flutter pub get
+dart run flutter_launcher_icons     # app icon (assets/icon/)
 flutter build apk --release
 ```
 
