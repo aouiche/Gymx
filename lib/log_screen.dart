@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'fields.dart';
 import 'store.dart';
 import 'ui.dart';
+import 'sync_screen.dart';
 
 class LogScreen extends StatefulWidget {
   final TrackerStore store;
@@ -32,7 +33,16 @@ class _LogScreenState extends State<LogScreen> {
     final n = day.difference(s.startDate).inDays + 1;
     final label = (n >= 1 && n <= trackingDays) ? 'Day $n of $trackingDays' : 'Outside the 6-month plan';
     return Scaffold(
-      appBar: AppBar(title: const Text('Daily log')),
+      appBar: AppBar(
+        title: const Text('Daily log'),
+        actions: [
+          IconButton(
+            tooltip: 'Import from watch',
+            icon: const Icon(Icons.watch),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => WatchSyncScreen(store: widget.store))),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Container(

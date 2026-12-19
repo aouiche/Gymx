@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'store.dart';
 import 'ui.dart';
+import 'sync_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   final TrackerStore store;
@@ -160,6 +161,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   SizedBox(width: double.infinity, child: FilledButton(onPressed: _save, child: const Text('Save settings'))),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.watch),
+              title: const Text('Import from watch'),
+              subtitle: const Text('Steps, sleep, weight and workouts via Health Connect'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => WatchSyncScreen(store: widget.store))),
             ),
           ),
           const SizedBox(height: 12),
